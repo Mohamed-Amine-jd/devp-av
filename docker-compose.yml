@@ -1,0 +1,20 @@
+services:
+  fitness-service:
+    build:
+      context: .
+      dockerfile: fitness-service/Dockerfile
+    container_name: fitness-service
+    ports:
+      - "8082:8082"
+
+  training-service:
+    build:
+      context: .
+      dockerfile: training-service/Dockerfile
+    container_name: training-service
+    depends_on:
+      - fitness-service
+    environment:
+      FITNESS_SERVICE_URL: http://fitness-service:8082
+    ports:
+      - "8081:8081"
